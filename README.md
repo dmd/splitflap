@@ -40,3 +40,7 @@ Serve `index.html` and put your data in `data.json`. Pages auto-advance every 8 
 - **columns**: Column definitions with key, display width, header text, and optional `"type": "boolean"` for checkmark/X rendering.
 - **categories**: Named sections displayed top-to-bottom on each page.
 - **pages**: Ordered list of pages to cycle through. Each page has a title and data keyed by category name.
+
+
+> [!NOTE]
+> The initials in the example data.json are all randomized. No PHI here!
