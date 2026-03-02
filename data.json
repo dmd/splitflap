@@ -1,0 +1,600 @@
+{
+  "columns": [
+    {
+      "key": "time",
+      "width": 7,
+      "header": "TIME"
+    },
+    {
+      "key": "type",
+      "width": 10,
+      "header": "TYPE"
+    },
+    {
+      "key": "title",
+      "width": 22,
+      "header": "TITLE"
+    },
+    {
+      "key": "src",
+      "width": 5,
+      "header": "SRC"
+    },
+    {
+      "key": "body_part",
+      "width": 20,
+      "header": "BODY PART"
+    },
+    {
+      "key": "pt",
+      "width": 4,
+      "header": "PT"
+    },
+    {
+      "key": "scr",
+      "width": 1,
+      "header": "S",
+      "type": "boolean"
+    },
+    {
+      "key": "ins",
+      "width": 1,
+      "header": "I",
+      "type": "boolean"
+    }
+  ],
+  "categories": [
+    "P1 PRISMA",
+    "P2 PRISMA FIT"
+  ],
+  "pages": [
+    {
+      "title": "Monday, March 2, 2026",
+      "data": {
+        "P1 PRISMA": [
+          {
+            "time": " 7:00a",
+            "type": "SERVICE",
+            "title": "",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 7:30a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Rt Shoulder",
+            "pt": "QAH",
+            "scr": false,
+            "ins": true
+          },
+          {
+            "time": " 8:00a",
+            "type": "BROWN",
+            "title": "NOCICEPT",
+            "src": "",
+            "body_part": "",
+            "pt": "FT",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 9:30a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Rt Shoulder",
+            "pt": "RX",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "10:15a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "C Spine",
+            "pt": "CK",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "10:45a",
+            "type": "CHEN",
+            "title": "Lactate Hope",
+            "src": "",
+            "body_part": "",
+            "pt": "AF",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": "11:45a",
+            "type": "CHEN",
+            "title": "Lactate Memory",
+            "src": "",
+            "body_part": "",
+            "pt": "AF",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": "12:45p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "L Spine",
+            "pt": "NA",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 1:30p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Brain",
+            "pt": "FQO",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 2:30p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "L Spine",
+            "pt": "FP",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 3:30p",
+            "type": "NOTICE",
+            "title": "ACR QA",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 4:30p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Rt Shoulder",
+            "pt": "VA",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 5:00p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Lt Shoulder",
+            "pt": "US",
+            "scr": false,
+            "ins": true
+          },
+          {
+            "time": " 5:30p",
+            "type": "WEBB",
+            "title": "Mindfulness",
+            "src": "",
+            "body_part": "",
+            "pt": "IE",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 6:45p",
+            "type": "SERVICE",
+            "title": "",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          }
+        ],
+        "P2 PRISMA FIT": [
+          {
+            "time": " 7:15a",
+            "type": "SERVICE",
+            "title": "",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 7:45a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "L Spine",
+            "pt": "YI",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 8:30a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Face",
+            "pt": "IE",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 9:15a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "L Spine",
+            "pt": "CC",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "10:00a",
+            "type": "NOTICE",
+            "title": "no contrast 10:45-12n and after 3p",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": "10:00a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "L Spine",
+            "pt": "WP",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "10:45a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "L Spine & Pelvis",
+            "pt": "US",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "12:15p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "MRA Brain,Brain",
+            "pt": "NZ",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 1:30p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Knee R,Foot R",
+            "pt": "JO",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 3:00p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Lt Knee",
+            "pt": "VQ",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 3:30p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Rt Knee",
+            "pt": "WP",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 4:00p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Rt Finger",
+            "pt": "SBF",
+            "scr": false,
+            "ins": true
+          },
+          {
+            "time": " 4:30p",
+            "type": "NOTICE",
+            "title": "ACR QA and HD Clean Up",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 5:00p",
+            "type": "NOTICE",
+            "title": "Dept Closing",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tuesday, March 3, 2026",
+      "data": {
+        "P1 PRISMA": [
+          {
+            "time": " 7:30a",
+            "type": "NOTICE",
+            "title": "fBIRN",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 8:00a",
+            "type": "BROWN",
+            "title": "NOCICEPT",
+            "src": "",
+            "body_part": "",
+            "pt": "HC",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 9:15a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "PAV",
+            "body_part": "Brain",
+            "pt": "GC",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "10:15a",
+            "type": "CHEN",
+            "title": "Lactate Memory",
+            "src": "",
+            "body_part": "",
+            "pt": "HQ",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": "11:30a",
+            "type": "OPEN",
+            "title": "",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": "12:45p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "NB2",
+            "body_part": "Brain",
+            "pt": "JJ",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 1:45p",
+            "type": "DU",
+            "title": "Aging",
+            "src": "",
+            "body_part": "",
+            "pt": "FG",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 3:00p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "Pav",
+            "body_part": "Brain",
+            "pt": "HC",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 4:00p",
+            "type": "OPEN",
+            "title": "",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 5:00p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "PAV",
+            "body_part": "Brain w fMRI",
+            "pt": "YQ",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 6:00p",
+            "type": "BAKER",
+            "title": "ENCORE",
+            "src": "",
+            "body_part": "",
+            "pt": "AF",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 7:30p",
+            "type": "NOTICE",
+            "title": "Dept Closing",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          }
+        ],
+        "P2 PRISMA FIT": [
+          {
+            "time": " 7:30a",
+            "type": "SERVICE",
+            "title": "",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 8:00a",
+            "type": "HOLSEN",
+            "title": "Food Rew",
+            "src": "",
+            "body_part": "",
+            "pt": "PE",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": "10:00a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Rt Knee",
+            "pt": "SE",
+            "scr": true,
+            "ins": false
+          },
+          {
+            "time": "10:45a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Brain",
+            "pt": "JZQ",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "11:45a",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "C Spine",
+            "pt": "OR",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": "12:15p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Lt Knee",
+            "pt": "VU",
+            "scr": false,
+            "ins": true
+          },
+          {
+            "time": "12:30p",
+            "type": "NOTICE",
+            "title": "Potential EMCOR Equipment Room Inspection",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": "12:45p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Brain",
+            "pt": "FA",
+            "scr": true,
+            "ins": false
+          },
+          {
+            "time": " 1:45p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "",
+            "body_part": "Brain",
+            "pt": "IG",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 2:30p",
+            "type": "LEWANDOWSKI",
+            "title": "BD2",
+            "src": "",
+            "body_part": "",
+            "pt": "FY",
+            "scr": null,
+            "ins": null
+          },
+          {
+            "time": " 4:15p",
+            "type": "CLINICAL",
+            "title": "",
+            "src": "OP",
+            "body_part": "Lt Hip",
+            "pt": "WI",
+            "scr": true,
+            "ins": true
+          },
+          {
+            "time": " 5:00p",
+            "type": "NOTICE",
+            "title": "Dept Closing",
+            "src": "",
+            "body_part": "",
+            "pt": "",
+            "scr": null,
+            "ins": null
+          }
+        ]
+      }
+    }
+  ]
+}

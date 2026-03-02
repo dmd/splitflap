@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Split-Flap Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #111;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+#board-wrapper {
+  transform-origin: top center;
+}
+
+#board {
+  background: #151515;
+  padding: 24px 28px;
+  border: 3px solid #444;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.5),
+    0 0 30px rgba(0,0,0,0.6),
+    0 4px 16px rgba(0,0,0,0.4);
+  position: relative;
+  min-width: fit-content;
+}
+
+/* Metallic border overlay */
+#board::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background: linear-gradient(to bottom, #666, #333, #555) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Page title header */
+#title-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #252525;
+}
+
+#title-row {
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+/* Section labels */
+.section-label {
+  color: #ffb300;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin: 18px 0 8px 0;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+}
+
+/* Column headers - uses same flap elements as data for alignment */
+.header-row {
+  margin-bottom: 2px;
+}
+
+/* Data rows */
+.data-row {
+  display: flex;
+  margin-bottom: 1px;
+  height: 30px;
+  align-items: center;
+}
+
+/* Flap character unit */
+.flap {
+  display: inline-block;
+  width: 18px;
+  height: 28px;
+  position: relative;
+  margin: 0 0.5px;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+}
+
+.flap-top, .flap-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: #1a1a1a;
+  color: #e8e0c8;
+  text-align: center;
+}
+
+.flap-top {
+  top: 0;
+  border-bottom: 1px solid #111;
+}
+
+.flap-bottom {
+  bottom: 0;
+}
+
+.flap-top .flap-char,
+.flap-bottom .flap-char {
+  display: block;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.flap-bottom .flap-char {
+  margin-top: -14px;
+}
+
+/* Title header flaps are larger */
+#title-row .flap {
+  width: 27px;
+  height: 42px;
+}
+
+#title-row .flap-top .flap-char,
+#title-row .flap-bottom .flap-char {
+  font-size: 27px;
+  line-height: 42px;
+}
+
+#title-row .flap-bottom .flap-char {
+  margin-top: -21px;
+}
+
+/* Color classes for special characters */
+.flap-green .flap-char { color: #4caf50 !important; }
+.flap-red .flap-char { color: #f44336 !important; }
+
+/* Navigation */
+#nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #252525;
+  position: relative;
+}
+
+#btn-mute {
+  position: absolute;
+  left: 0;
+  color: #ffb300;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 14px;
+  user-select: none;
+  letter-spacing: 1px;
+  transition: color 0.15s;
+}
+
+#btn-mute:hover {
+  color: #ffd54f;
+}
+
+#nav span {
+  color: #ffb300;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 14px;
+  user-select: none;
+  letter-spacing: 1px;
+  transition: color 0.15s;
+}
+
+#nav span:hover {
+  color: #ffd54f;
+}
+
+/* Loading state */
+.loading {
+  color: #666;
+  text-align: center;
+  padding: 40px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+
+<div id="board-wrapper">
+<div id="board">
+  <div id="nav">
+    <span id="btn-mute">UNMUTE</span>
+    <span id="btn-prev">&lt; PREV</span>
+    <span id="btn-next">NEXT &gt;</span>
+  </div>
+
+  <div id="title-header">
+    <div id="title-row"></div>
+  </div>
+
+  <div id="categories-container"></div>
+</div>
+</div>
+
+<script type="module">
+import { formatRow, buildHeaderString, totalChars, nextPageIndex, prevPageIndex } from './flipclack.js';
+
+(function() {
+  'use strict';
+
+  // ─── Constants ──────────────────────────────────────────────────────
+  const CHARSET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/,&()+\u2713\u2717';
+  const MAX_ROWS = 20;
+  const FLIP_STEP_MS = 200;
+  const STAGGER_MS = 20;
+  const AUTO_ADVANCE_MS = 8 * 1000;
+
+  // ─── State ──────────────────────────────────────────────────────────
+  let loadedData = null;        // parsed data.json
+  let currentPageIndex = 0;
+  let autoTimer = null;
+  let categoryRowSets = [];     // [{label, headerContainer, rowsContainer, rows}]
+
+  // ─── Flap Element Creation ─────────────────────────────────────────
+  const flapChars = new Map();
+
+  function createFlap(ch) {
+    ch = ch || ' ';
+    const el = document.createElement('div');
+    el.className = 'flap';
+    flapChars.set(el, ch);
+
+    const top = document.createElement('div');
+    top.className = 'flap-top';
+    const topChar = document.createElement('span');
+    topChar.className = 'flap-char';
+    topChar.textContent = ch;
+    top.appendChild(topChar);
+
+    const bottom = document.createElement('div');
+    bottom.className = 'flap-bottom';
+    const bottomChar = document.createElement('span');
+    bottomChar.className = 'flap-char';
+    bottomChar.textContent = ch;
+    bottom.appendChild(bottomChar);
+
+    el.appendChild(top);
+    el.appendChild(bottom);
+
+    applyCharColor(el, ch);
+    return el;
+  }
+
+  function applyCharColor(flapEl, ch) {
+    flapEl.classList.remove('flap-green', 'flap-red');
+    if (ch === '\u2713') {
+      flapEl.classList.add('flap-green');
+    } else if (ch === '\u2717') {
+      flapEl.classList.add('flap-red');
+    }
+  }
+
+  // ─── Flap Row Creation ─────────────────────────────────────────────
+  function createFlapRow(container, numChars) {
+    const row = document.createElement('div');
+    row.className = 'data-row';
+    for (let i = 0; i < numChars; i++) {
+      row.appendChild(createFlap(' '));
+    }
+    container.appendChild(row);
+    return row;
+  }
+
+  // ─── Sound ─────────────────────────────────────────────────────────
+  const flipAudio = new Audio('split.mp3');
+  flipAudio.loop = true;
+  flipAudio.volume = 0;
+  let fadeInterval = null;
+  let muted = true;
+
+  function startFlipSound() {
+    if (muted) return;
+    clearInterval(fadeInterval);
+    flipAudio.currentTime = 3;
+    flipAudio.volume = 0;
+    flipAudio.play().catch(() => {});
+    const target = 0.5;
+    const step = target / 8;
+    fadeInterval = setInterval(() => {
+      flipAudio.volume = Math.min(flipAudio.volume + step, target);
+      if (flipAudio.volume >= target) clearInterval(fadeInterval);
+    }, 10);
+  }
+
+  function stopFlipSound() {
+    clearInterval(fadeInterval);
+    const step = flipAudio.volume / 12;
+    fadeInterval = setInterval(() => {
+      flipAudio.volume = Math.max(flipAudio.volume - step, 0);
+      if (flipAudio.volume <= 0) {
+        clearInterval(fadeInterval);
+        flipAudio.pause();
+      }
+    }, 10);
+  }
+
+  // ─── Batch Flip Animation Engine ────────────────────────────────────
+  const activeFlips = [];
+  let animRunning = false;
+
+  function buildSteps(oldChar, newChar) {
+    const oldIdx = CHARSET.indexOf(oldChar);
+    const newIdx = CHARSET.indexOf(newChar);
+    if (oldIdx === -1 || newIdx === -1) return [newChar];
+
+    const steps = [];
+    if (newIdx >= oldIdx) {
+      for (let i = oldIdx + 1; i <= newIdx; i++) steps.push(CHARSET[i]);
+    } else {
+      for (let i = oldIdx + 1; i < CHARSET.length; i++) steps.push(CHARSET[i]);
+      for (let i = 0; i <= newIdx; i++) steps.push(CHARSET[i]);
+    }
+    if (steps.length === 0) return [newChar];
+
+    const maxSteps = 12;
+    if (steps.length <= maxSteps) return steps;
+    const sampled = [];
+    for (let i = 0; i < maxSteps - 1; i++) {
+      sampled.push(steps[Math.floor(i * (steps.length - 1) / (maxSteps - 1))]);
+    }
+    sampled.push(steps[steps.length - 1]);
+    return sampled;
+  }
+
+  function getFlapChar(flapEl) {
+    return flapChars.get(flapEl) || ' ';
+  }
+
+  function scheduleFlip(flapEl, newChar, delay) {
+    const oldChar = getFlapChar(flapEl);
+    if (oldChar === newChar) return;
+
+    const topSpan = flapEl.querySelector('.flap-top .flap-char');
+    const bottomSpan = flapEl.querySelector('.flap-bottom .flap-char');
+    const steps = buildSteps(oldChar, newChar);
+    const startTime = performance.now() + delay;
+
+    activeFlips.push({
+      flapEl, topSpan, bottomSpan, steps,
+      stepIdx: 0,
+      nextTime: startTime
+    });
+
+    if (!animRunning) {
+      animRunning = true;
+      startFlipSound();
+      requestAnimationFrame(animLoop);
+    }
+  }
+
+  function animLoop(timestamp) {
+    let stillActive = false;
+
+    for (let i = 0; i < activeFlips.length; i++) {
+      const flip = activeFlips[i];
+      if (flip.stepIdx >= flip.steps.length) continue;
+
+      stillActive = true;
+      if (timestamp >= flip.nextTime) {
+        const ch = flip.steps[flip.stepIdx];
+        flip.topSpan.textContent = ch;
+        flip.bottomSpan.textContent = ch;
+        flapChars.set(flip.flapEl, ch);
+        flip.stepIdx++;
+        flip.nextTime = timestamp + FLIP_STEP_MS;
+        if (flip.stepIdx >= flip.steps.length) {
+          applyCharColor(flip.flapEl, ch);
+        }
+      }
+    }
+
+    if (stillActive) {
+      requestAnimationFrame(animLoop);
+    } else {
+      activeFlips.length = 0;
+      animRunning = false;
+      stopFlipSound();
+      onAnimationComplete();
+    }
+  }
+
+  // ─── Set Row Text with Animation ──────────────────────────────────
+  function setRowText(rowEl, text) {
+    const flaps = rowEl.children;
+    const len = flaps.length;
+    const padded = text.padEnd(len);
+
+    for (let i = 0; i < len; i++) {
+      scheduleFlip(flaps[i], padded[i], i * STAGGER_MS);
+    }
+  }
+
+  // ─── Header Row Setup ──────────────────────────────────────────────
+  function createHeaderRow(container, columns) {
+    container.innerHTML = '';
+    const row = document.createElement('div');
+    row.className = 'data-row header-row';
+    const numChars = totalChars(columns);
+    const hdr = buildHeaderString(columns);
+    for (let i = 0; i < numChars; i++) {
+      const flap = createFlap(hdr[i] || ' ');
+      const topEl = flap.querySelector('.flap-top');
+      const botEl = flap.querySelector('.flap-bottom');
+      topEl.style.background = '#252525';
+      botEl.style.background = '#252525';
+      topEl.style.color = '#999';
+      botEl.style.color = '#999';
+      row.appendChild(flap);
+    }
+    container.appendChild(row);
+  }
+
+  // ─── Data Row Setup ────────────────────────────────────────────────
+  function createDataRows(container, numChars) {
+    container.innerHTML = '';
+    const rows = [];
+    for (let r = 0; r < MAX_ROWS; r++) {
+      rows.push(createFlapRow(container, numChars));
+    }
+    return rows;
+  }
+
+  // ─── Title Row Setup ───────────────────────────────────────────────
+  function createTitleRow(text) {
+    const container = document.getElementById('title-row');
+    const currentLen = container.children.length;
+    const targetLen = text.length;
+
+    if (currentLen !== targetLen) {
+      container.innerHTML = '';
+      for (let i = 0; i < targetLen; i++) {
+        container.appendChild(createFlap(' '));
+      }
+    }
+  }
+
+  function setTitleText(text) {
+    const flaps = document.getElementById('title-row').children;
+    const upper = text.toUpperCase();
+
+    for (let i = 0; i < flaps.length; i++) {
+      scheduleFlip(flaps[i], i < upper.length ? upper[i] : ' ', i * STAGGER_MS);
+    }
+  }
+
+  // ─── Build Category Sections ───────────────────────────────────────
+  function buildCategorySections(data) {
+    const container = document.getElementById('categories-container');
+    container.innerHTML = '';
+    categoryRowSets = [];
+    const numChars = totalChars(data.columns);
+
+    data.categories.forEach((categoryName, idx) => {
+      const label = document.createElement('div');
+      label.className = 'section-label';
+      if (idx > 0) label.style.marginTop = '24px';
+      label.textContent = categoryName;
+      container.appendChild(label);
+
+      const headerContainer = document.createElement('div');
+      container.appendChild(headerContainer);
+      createHeaderRow(headerContainer, data.columns);
+
+      const rowsContainer = document.createElement('div');
+      container.appendChild(rowsContainer);
+      const rows = createDataRows(rowsContainer, numChars);
+
+      categoryRowSets.push({ name: categoryName, rows });
+    });
+  }
+
+  // ─── Load Page ────────────────────────────────────────────────────
+  function loadPage(pageIndex) {
+    if (!loadedData || !loadedData.pages.length) return;
+
+    const page = loadedData.pages[pageIndex];
+    if (!page) return;
+
+    const numChars = totalChars(loadedData.columns);
+
+    createTitleRow(page.title.toUpperCase());
+    setTitleText(page.title);
+
+    categoryRowSets.forEach((catSet, catIdx) => {
+      const items = (page.data && page.data[catSet.name]) || [];
+      for (let r = 0; r < MAX_ROWS; r++) {
+        const text = r < items.length
+          ? formatRow(loadedData.columns, items[r])
+          : ''.padEnd(numChars);
+        setTimeout(() => {
+          setRowText(catSet.rows[r], text);
+        }, (catIdx * 80) + r * 20);
+      }
+    });
+  }
+
+  // ─── Auto-Advance ─────────────────────────────────────────────────
+  function onAnimationComplete() {
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(autoAdvance, AUTO_ADVANCE_MS);
+  }
+
+  async function autoAdvance() {
+    const next = nextPageIndex(currentPageIndex, loadedData.pages.length);
+    if (next === 0) {
+      await reloadData();
+    }
+    currentPageIndex = next;
+    loadPage(currentPageIndex);
+  }
+
+  // ─── Data Fetching ────────────────────────────────────────────────
+  async function fetchData() {
+    const response = await fetch('data.json?t=' + Date.now());
+    return await response.json();
+  }
+
+  async function reloadData() {
+    try {
+      loadedData = await fetchData();
+    } catch (e) {
+      console.error('Failed to reload data:', e);
+    }
+  }
+
+  // ─── Navigation ────────────────────────────────────────────────────
+  function goToPage(index) {
+    clearTimeout(autoTimer);
+    currentPageIndex = index;
+    loadPage(currentPageIndex);
+  }
+
+  function prevPage() {
+    goToPage(prevPageIndex(currentPageIndex, loadedData.pages.length));
+  }
+
+  function nextPage() {
+    goToPage(nextPageIndex(currentPageIndex, loadedData.pages.length));
+  }
+
+  // ─── Init ──────────────────────────────────────────────────────────
+  async function init() {
+    try {
+      loadedData = await fetchData();
+    } catch (e) {
+      console.error('Failed to load data:', e);
+      return;
+    }
+
+    buildCategorySections(loadedData);
+
+    // Mute toggle
+    const muteBtn = document.getElementById('btn-mute');
+    muteBtn.addEventListener('click', () => {
+      muted = !muted;
+      muteBtn.textContent = muted ? 'UNMUTE' : 'MUTE';
+      if (muted) stopFlipSound();
+    });
+
+    // Navigation
+    document.getElementById('btn-prev').addEventListener('click', prevPage);
+    document.getElementById('btn-next').addEventListener('click', nextPage);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevPage();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextPage();
+      }
+    });
+
+    // Auto-scale board to fit viewport
+    function scaleBoard() {
+      const wrapper = document.getElementById('board-wrapper');
+      const board = document.getElementById('board');
+      wrapper.style.transform = 'none';
+      const boardWidth = board.offsetWidth + 60;
+      const viewportWidth = window.innerWidth;
+      if (boardWidth > viewportWidth) {
+        const scale = viewportWidth / boardWidth;
+        wrapper.style.transform = `scale(${scale})`;
+      }
+    }
+    scaleBoard();
+    window.addEventListener('resize', scaleBoard);
+
+    // Load first page
+    currentPageIndex = 0;
+    loadPage(currentPageIndex);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
